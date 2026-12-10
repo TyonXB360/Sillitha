@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Autonomous Spider Robot project placeholder</title>
+  <desc id="description">Placeholder artwork to replace with a robot photograph, leg CAD render, or demonstration frame.</desc>
+  <rect width="1200" height="700" fill="#050505"/>
+  <g fill="none" stroke="#707070" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M600 340 430 245 330 155M600 340 770 245 870 155M600 360 420 430 305 545M600 360 780 430 895 545"/>
+    <path d="M600 340 470 320M600 340 730 320"/>
+    <ellipse cx="600" cy="350" rx="120" ry="80" fill="#101010"/>
+    <circle cx="600" cy="350" r="20" fill="#fff" stroke="none"/>
+  </g>
+  <g fill="#e0e0e0" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="590" font-size="30" letter-spacing="7">PROJECT IMAGE PLACEHOLDER</text>
+    <text x="600" y="630" font-size="18" fill="#a0a0a0">Replace with a robot photo, leg CAD render, or demo frame</text>
+  </g>
+</svg>

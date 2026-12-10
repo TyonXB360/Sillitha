@@ -19,6 +19,12 @@ export interface CodeSnippet {
   code: string;
 }
 
+export interface ProjectContentSection {
+  heading: string;
+  content: string;
+  items?: string[];
+}
+
 export interface SchematicStep {
   step: string;
   title: string;
@@ -32,6 +38,7 @@ export interface ProjectFullDoc {
   solution: string;
   systemArchitecture: string;
   techSpecs: { label: string; value: string }[];
+  sections?: ProjectContentSection[];
   schematicSteps?: SchematicStep[];
   codeSnippet?: CodeSnippet;
   deliverables: string[];
@@ -45,7 +52,7 @@ export interface ProjectNode {
   title: string;
   subtitle: string;
   discipline: EngineeringDiscipline;
-  status: 'Field Tested' | 'Completed' | 'Production' | 'Active R&D';
+  status: 'Field Tested' | 'Completed' | 'Production' | 'Active R&D' | 'Work in Progress';
   featured: boolean;
   // Position along the spider web: which radial spoke (0 to 7) and concentric ring level (0.2 to 0.85)
   radialPosition: {

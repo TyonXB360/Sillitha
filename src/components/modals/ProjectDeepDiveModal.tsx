@@ -52,6 +52,26 @@ export const ProjectDeepDiveModal: React.FC<ProjectDeepDiveModalProps> = ({
     setActiveTab('overview');
   }, [project?.id]);
 
+  useEffect(() => {
+    if (!isOpen || !project) return;
+
+    const previousTitle = document.title;
+    const descriptionMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]'
+    );
+    const previousDescription = descriptionMeta?.content;
+
+    document.title = `${project.title} | Sillitha`;
+    if (descriptionMeta) descriptionMeta.content = project.shortSummary;
+
+    return () => {
+      document.title = previousTitle;
+      if (descriptionMeta && previousDescription !== undefined) {
+        descriptionMeta.content = previousDescription;
+      }
+    };
+  }, [isOpen, project]);
+
   if (!isOpen || !project) return null;
 
   const config = DISCIPLINE_CONFIG[project.discipline];
@@ -180,7 +200,7 @@ export const ProjectDeepDiveModal: React.FC<ProjectDeepDiveModalProps> = ({
                 active={activeTab === 'gallery'}
                 onClick={() => setActiveTab('gallery')}
                 icon={<Boxes className="w-3.5 h-3.5" />}
-                label="CAD Models & Media"
+                label={doc.sections ? 'Gallery' : 'CAD Models & Media'}
               />
             )}
           </div>
@@ -220,62 +240,86 @@ export const ProjectDeepDiveModal: React.FC<ProjectDeepDiveModalProps> = ({
                 <div className="space-y-2">
                   <h3 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
                     <Zap className="w-4 h-4 text-electric-400" />
-                    Project Scope & Objectives
+                    {doc.sections ? 'Overview' : 'Project Scope & Objectives'}
                   </h3>
                   <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-sans">
                     {doc.overview}
                   </p>
                 </div>
 
-                {/* Challenge & Solution */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-2xl bg-sillitha-950 border border-slate-700 space-y-2">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold">
-                      The Engineering Challenge
-                    </h4>
-                    <p className="text-sm text-slate-300 leading-relaxed font-sans">
-                      {doc.challenge}
+                {doc.sections?.map((section) => (
+                  <section key={section.heading} className="space-y-2">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-white font-bold">
+                      {section.heading}
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-sans">
+                      {section.content}
                     </p>
-                  </div>
+                    {section.items && (
+                      <ul className="list-disc space-y-2 pl-5 text-sm text-slate-300">
+                        {section.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
 
-                  <div className="p-5 rounded-2xl bg-sillitha-950 border border-slate-700 space-y-2">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">
-                      The Engineered Solution
-                    </h4>
-                    <p className="text-sm text-slate-300 leading-relaxed font-sans">
-                      {doc.solution}
-                    </p>
+                {/* Challenge & Solution */}
+                {!doc.sections && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="p-5 rounded-2xl bg-sillitha-950 border border-slate-700 space-y-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold">
+                        The Engineering Challenge
+                      </h4>
+                      <p className="text-sm text-slate-300 leading-relaxed font-sans">
+                        {doc.challenge}
+                      </p>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-sillitha-950 border border-slate-700 space-y-2">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">
+                        The Engineered Solution
+                      </h4>
+                      <p className="text-sm text-slate-300 leading-relaxed font-sans">
+                        {doc.solution}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* System Architecture */}
-                <div className="p-5 rounded-2xl bg-sillitha-950 border border-slate-700 space-y-2">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-electric-400" />
-                    System Architecture & Control Hierarchy
-                  </h4>
-                  <p className="text-sm text-slate-200 leading-relaxed font-sans">
-                    {doc.systemArchitecture}
-                  </p>
-                </div>
+                {!doc.sections && (
+                  <div className="p-5 rounded-2xl bg-sillitha-950 border border-slate-700 space-y-2">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
+                      <Cpu className="w-4 h-4 text-electric-400" />
+                      System Architecture & Control Hierarchy
+                    </h4>
+                    <p className="text-sm text-slate-200 leading-relaxed font-sans">
+                      {doc.systemArchitecture}
+                    </p>
+                  </div>
+                )}
 
                 {/* Deliverables Checklist */}
-                <div className="space-y-3">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-white font-bold">
-                    Key Deliverables & Artifacts
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {doc.deliverables.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-2.5 p-3.5 rounded-xl bg-sillitha-950 border border-slate-700 text-xs sm:text-sm text-slate-200"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-electric-400 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
+                {!doc.sections && (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-white font-bold">
+                      Key Deliverables & Artifacts
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {doc.deliverables.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-start gap-2.5 p-3.5 rounded-xl bg-sillitha-950 border border-slate-700 text-xs sm:text-sm text-slate-200"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-electric-400 shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </motion.div>
             )}
 

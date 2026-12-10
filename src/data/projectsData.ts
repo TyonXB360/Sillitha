@@ -721,6 +721,104 @@ track_and_fire()`,
       ],
     },
   },
+  {
+    id: 'autonomous-spider-robot',
+    title: 'Autonomous Spider Robot',
+    subtitle: 'In Development — Vision-Guided Legged Robot',
+    discipline: 'robotics',
+    status: 'Work in Progress',
+    featured: true,
+    radialPosition: {
+      spokeAngleDeg: 90,
+      ringFraction: 0.62,
+    },
+    canvasCoords: { xPercent: 76, yPercent: 70 },
+    shortSummary:
+      'An in-development legged robot with jumping-spider-inspired, 4-DOF legs. The project is targeting onboard computer vision for person following and operational data logging.',
+    // TODO: Replace with a project photo or representative CAD render.
+    thumbnailUrl: '/spider-robot-placeholder.svg',
+    metrics: [
+      { label: 'Leg Design', value: '4-DOF per leg' },
+      { label: 'Autonomy Goal', value: 'Onboard computer vision' },
+      { label: 'Behavior Goal', value: 'Person following' },
+      { label: 'Project Status', value: 'Work in Progress' },
+    ],
+    tags: ['Legged Robotics', '4-DOF Legs', 'Computer Vision', 'Person Following', 'Data Logging'],
+    connectedNodeIds: [],
+    fullDocumentation: {
+      overview:
+        'An in-development legged robotics platform focused on a four-degree-of-freedom leg design, onboard computer vision, person-following behavior, and operational data logging. Mechanical integration and autonomous behavior remain under development; performance has not yet been validated.',
+      challenge:
+        'Integrating a multi-joint leg mechanism with perception and motion control while keeping the platform’s behavior observable through useful operating data.',
+      solution:
+        'The development goal is to pair a jumping-spider-inspired leg design with onboard vision and a logging pipeline. The mechanisms, control behavior, and integration are still being developed.',
+      systemArchitecture:
+        'Planned system: an onboard camera and computer-vision pipeline provide perception input to the motion controller, while operational telemetry is recorded for debugging and evaluation.',
+      techSpecs: [
+        { label: 'Leg Degrees of Freedom', value: '4 DOF per leg' },
+        { label: 'Mechanical Inspiration', value: 'Robotic jumping-spider leg mechanics' },
+        { label: 'Autonomy Goal', value: 'Onboard computer vision and person following' },
+        { label: 'Data Goal', value: 'Record operational data during runs' },
+        { label: 'Development Status', value: 'Work in Progress; validation ongoing' },
+      ],
+      sections: [
+        {
+          heading: 'Leg Design',
+          content:
+            'The leg design targets four degrees of freedom per leg to support gait development and directional movement. Its mechanical inspiration is the leg mechanics of a robotic jumping spider; final geometry, actuation, and motion characteristics remain to be documented as the design develops.',
+        },
+        {
+          heading: 'Autonomy and Computer Vision',
+          content:
+            'The autonomy goal is to use onboard computer vision to perceive a person and guide the robot’s movement to follow them. Detection reliability, follow distance, speed limits, and safe behavior when the person is lost are still to be implemented and tested.',
+        },
+        {
+          heading: 'Data Recording',
+          content:
+            'The robot is intended to record operating data for debugging and evaluation. Planned log content includes timestamps, motion commands or estimates, perception/follow state, and system health signals; the storage format and pipeline are still being defined.',
+        },
+        {
+          heading: 'Current Progress / Roadmap',
+          content:
+            'This project is in development. Replace the editable checklist below with current implementation details and test evidence as work progresses.',
+          items: [
+            'TODO: Add the current leg and chassis CAD state, including actuator selections.',
+            'TODO: Document gait implementation and bench-test results.',
+            'TODO: Add the camera and onboard compute setup plus person-following test results.',
+            'TODO: Define the log format and add representative operating data.',
+          ],
+        },
+      ],
+      deliverables: [
+        'Leg and chassis CAD documentation (planned)',
+        'Autonomous perception and person-following implementation (in development)',
+        'Operational data logging and test records (planned)',
+      ],
+      mediaGallery: [
+        {
+          title: 'Robot Overview — Placeholder Image',
+          type: 'image',
+          caption: 'TODO: Replace with a current robot photograph or assembled CAD render.',
+          // TODO: Replace with a real project photo or assembled CAD render.
+          url: '/spider-robot-placeholder.svg',
+        },
+        {
+          title: 'Four-DOF Leg Assembly — Placeholder CAD',
+          type: 'diagram',
+          caption: 'TODO: Replace with a labeled leg mechanism CAD render.',
+          // TODO: Replace with a leg CAD render.
+          url: '/spider-robot-placeholder.svg',
+        },
+        {
+          title: 'Person-Following Demo — Placeholder Frame',
+          type: 'image',
+          caption: 'TODO: Replace with a real demo frame or link/embed the completed demo video.',
+          // TODO: Replace with a real demo video frame or video.
+          url: '/spider-robot-placeholder.svg',
+        },
+      ],
+    },
+  },
 ];
 
 export const SERVICES_DATA: ServiceOffering[] = [
