@@ -149,7 +149,7 @@ export const PROJECTS_DATA: ProjectNode[] = [
     shortSummary:
       'Led a team of 4 to design and build functional, 7-degree-of-freedom mechanical spider arms inspired by Superior Spider-Man. Features joint articulation comparable to NASA robotic servicing systems—directing CAD design, kinematics testing, and maintenance.',
     thumbnailUrl:
-      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
+      '/spider-robot-onshape-cad.jpeg',
     metrics: [
       { label: 'Degrees of Freedom', value: '7-DOF Joint Articulation', change: 'NASA Servicing Class' },
       { label: 'Team Leadership', value: 'Team of 4 Engineers', change: 'Project Lead' },
@@ -249,10 +249,10 @@ void setup() {
       liveDemoUrl: 'https://linkedin.com/in/tyree-holt',
       mediaGallery: [
         {
-          title: '7-DOF Joint Articulation CAD',
+          title: 'Onshape Mechanical Spider Robot Assembly',
           type: 'diagram',
-          caption: 'Exploded view of servo knuckle mount with dual ball bearings in Onshape.',
-          url: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
+          caption: 'Multi-arm articulated robot assembly rendered in Onshape, including linked leg structures and joint mechanisms.',
+          url: '/spider-robot-onshape-cad.jpeg',
         },
       ],
     },
