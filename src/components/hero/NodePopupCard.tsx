@@ -71,11 +71,13 @@ export const NodePopupCard: React.FC<NodePopupCardProps> = ({
 
           {/* Visual Preview / Thumbnail */}
           <div className="relative group rounded-2xl overflow-hidden border border-slate-700 h-44 sm:h-48 bg-sillitha-950">
-            <img
-              src={project.thumbnailUrl}
-              alt={project.title}
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            />
+            {project.thumbnailUrl && (
+              <img
+                src={project.thumbnailUrl}
+                alt={project.title}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-sillitha-950 via-sillitha-950/20 to-transparent" />
 
             {/* Overlaid Tags */}

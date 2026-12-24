@@ -110,11 +110,13 @@ export const ProjectsGallery: React.FC<ProjectsGalleryProps> = ({
               >
                 {/* Image Banner */}
                 <div className="relative h-52 sm:h-56 overflow-hidden bg-sillitha-950">
-                  <img
-                    src={project.thumbnailUrl}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
+                  {project.thumbnailUrl && (
+                    <img
+                      src={project.thumbnailUrl}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-sillitha-950 via-sillitha-950/30 to-transparent" />
 
                   {/* Discipline Badge & Status */}

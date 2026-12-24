@@ -148,8 +148,7 @@ export const PROJECTS_DATA: ProjectNode[] = [
     canvasCoords: { xPercent: 50, yPercent: 18 },
     shortSummary:
       'Led a team of 4 to design and build functional, 7-degree-of-freedom mechanical spider arms inspired by Superior Spider-Man. Features joint articulation comparable to NASA robotic servicing systems—directing CAD design, kinematics testing, and maintenance.',
-    thumbnailUrl:
-      '/spider-robot-onshape-cad.jpeg',
+    thumbnailUrl: '',
     metrics: [
       { label: 'Degrees of Freedom', value: '7-DOF Joint Articulation', change: 'NASA Servicing Class' },
       { label: 'Team Leadership', value: 'Team of 4 Engineers', change: 'Project Lead' },
@@ -247,14 +246,7 @@ void setup() {
       ],
       githubUrl: 'https://github.com/sillitha',
       liveDemoUrl: 'https://linkedin.com/in/tyree-holt',
-      mediaGallery: [
-        {
-          title: 'Onshape Mechanical Spider Robot Assembly',
-          type: 'diagram',
-          caption: 'Multi-arm articulated robot assembly rendered in Onshape, including linked leg structures and joint mechanisms.',
-          url: '/spider-robot-onshape-cad.jpeg',
-        },
-      ],
+      mediaGallery: [],
     },
   },
   {
@@ -735,8 +727,7 @@ track_and_fire()`,
     canvasCoords: { xPercent: 76, yPercent: 70 },
     shortSummary:
       'An in-development legged robot with jumping-spider-inspired, 4-DOF legs. The project is targeting onboard computer vision for person following and operational data logging.',
-    // TODO: Replace with a project photo or representative CAD render.
-    thumbnailUrl: '/spider-robot-placeholder.svg',
+    thumbnailUrl: '/spider-robot-onshape-cad.jpeg',
     metrics: [
       { label: 'Leg Design', value: '4-DOF per leg' },
       { label: 'Autonomy Goal', value: 'Onboard computer vision' },
@@ -796,11 +787,10 @@ track_and_fire()`,
       ],
       mediaGallery: [
         {
-          title: 'Robot Overview — Placeholder Image',
-          type: 'image',
-          caption: 'TODO: Replace with a current robot photograph or assembled CAD render.',
-          // TODO: Replace with a real project photo or assembled CAD render.
-          url: '/spider-robot-placeholder.svg',
+          title: 'Onshape Mechanical Spider Robot Assembly',
+          type: 'diagram',
+          caption: 'Articulated spider robot assembly rendered in Onshape.',
+          url: '/spider-robot-onshape-cad.jpeg',
         },
         {
           title: 'Four-DOF Leg Assembly — Placeholder CAD',
