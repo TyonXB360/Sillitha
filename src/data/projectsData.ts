@@ -600,7 +600,7 @@ class FiveAxisTrunnionKinematics:
     shortSummary:
       'Target-tracking robot designed to automatically aim and shoot wiffleballs at targets/people; led the mechanical CAD design for the automated 2-axis targeting mechanism and flywheel launcher.',
     thumbnailUrl:
-      'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80',
+      '/Screenshot_23-12-2026_223547_cad.onshape.com.jpeg',
     metrics: [
       { label: 'Role', value: 'CAD & Robotics Lead', change: 'Pan/tilt mechanism' },
       { label: 'Targeting', value: 'Computer Vision AI', change: 'Autonomous aim' },
@@ -705,10 +705,10 @@ track_and_fire()`,
       liveDemoUrl: 'https://linkedin.com/in/tyree-holt',
       mediaGallery: [
         {
-          title: 'Pan/Tilt Turret Mechanism CAD',
+          title: 'Tracked Robotics Platform — Onshape CAD',
           type: 'diagram',
-          caption: 'Exploded Fusion360 model of 2-axis gimbal and flywheel launcher housing.',
-          url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80',
+          caption: 'Onshape CAD screenshot of the tracked robotics platform with the pink mechanical assembly and elevated mechanism.',
+          url: '/Screenshot_23-12-2026_223547_cad.onshape.com.jpeg',
         },
       ],
     },
